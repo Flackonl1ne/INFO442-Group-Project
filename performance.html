@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Performance - Valorant Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="ranks.js"></script>
+</head>
+<body>
+
+    <div id="main-app">
+        
+        <nav class="sidebar">
+            <div class="logo"><i class="fas fa-crosshairs"></i> VALORANT</div>
+            
+            <button class="nav-btn" onclick="window.location.href='homepage.html'">
+                <i class="fas fa-chart-pie"></i> Analytics
+            </button>
+            
+            <button class="nav-btn" onclick="window.location.href='team-finder.html'"><i class="fas fa-users"></i> Team Finder</button>
+            <button class="nav-btn" onclick="window.location.href='pro-play.html'"><i class="fas fa-star"></i> Pro Play</button>
+            <button class="nav-btn" onclick="window.location.href='coaching.html'"><i class="fas fa-graduation-cap"></i> Coaching</button>
+        </nav>
+
+        <div class="dashboard-content">
+            
+            <div class="profile-header">
+                <div class="avatar-circle"></div>
+                <div class="user-info">
+                    <h1>Flacko Zhang #NA1</h1>
+                    <p>North America | Level 124</p>
+                </div>
+            </div>
+
+            <div class="view-section">
+                
+                <div class="section-card full-width">
+                    <div class="section-title">Agent Performance (Detailed)</div>
+                    <table class="agent-table">
+                        <thead>
+                            <tr><th>Agent</th><th>Role</th><th>Pick Rate</th><th>Win %</th><th>KD Ratio</th><th>Avg Combat Score</th></tr>
+                        </thead>
+                        <tbody id="perf-agent-body">
+                            </tbody>
+                    </table>
+                </div>
+
+                <div class="content-grid" style="margin-top: 20px;">
+                    <div class="section-card">
+                        <div class="section-title">Weapon Mastery</div>
+                        <div id="weapon-list">
+                            </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-title">Map Stats</div>
+                        <div id="map-list" class="map-grid">
+                            </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const agentData = [
+            { name: "Reyna", role: "Duelist", score: 23055, winRate: 61.8, kda: 1.59, hours: 59.0, img: "https://tse3.mm.bing.net/th/id/OIP.wYnfTL13OkG1WD_CGHSXvAAAAA?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3", badges: ["Highest Proficiency"] },
+            { name: "Jett", role: "Duelist", score: 13903, winRate: 51.5, kda: 1.40, hours: 51.5, img: "https://static.wikia.nocookie.net/valorant/images/3/35/Jett_icon.png/revision/latest/smart/width/250/height/250?cb=20230909031447", badges: [] },
+            { name: "Clove", role: "Controller", score: 9115, winRate: 62.1, kda: 1.65, hours: 30.7, img: "https://tse3.mm.bing.net/th/id/OIP.Yq44YFo3OVG7QSOvRJ8WuQHaHa?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3", badges: ["Highest WR"] },
+            { name: "Sova", role: "Initiator", score: 4530, winRate: 44.2, kda: 1.27, hours: 27.7, img: "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/displayicon.png", badges: [] },
+            { name: "Cypher", role: "Sentinel", score: 3508, winRate: 57.9, kda: 1.55, hours: 22.0, img: "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/displayicon.png", badges: [] }
+        ];
+
+        const weaponData = [
+            { name: "Vandal", kills: 1205, headshot: 42, img: "https://media.valorant-api.com/weapons/9c82e19d-4575-0200-1a81-3eacf00cf872/displayicon.png" },
+            { name: "Phantom", kills: 850, headshot: 38, img: "https://media.valorant-api.com/weapons/ee8e8d15-496b-07ac-e5f6-8fae5d4c7b1a/displayicon.png" },
+            { name: "Operator", kills: 420, headshot: 95, img: "https://media.valorant-api.com/weapons/a03b24d3-4319-996d-0f8c-94bbfba1dfc7/displayicon.png" }
+        ];
+
+        const mapData = [
+            { name: "Ascent", winRate: 65, games: 42, img: "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png" },
+            { name: "Bind", winRate: 48, games: 30, img: "https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/splash.png" },
+            { name: "Haven", winRate: 55, games: 28, img: "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/splash.png" }
+        ];
+
+        function renderPerformancePage() {
+            document.getElementById('perf-agent-body').innerHTML = agentData.map(a => `
+                <tr>
+                    <td><div class="agent-cell"><img src="${a.img}" class="agent-img"> ${a.name}</div></td>
+                    <td><span class="badge badge-role">${a.role}</span></td>
+                    <td>${Math.floor(Math.random() * 20 + 10)}%</td> 
+                    <td style="color:${a.winRate > 50 ? 'var(--success)' : 'var(--danger)'}">${a.winRate}%</td>
+                    <td>${a.kda}</td>
+                    <td>${Math.floor(Math.random() * 100 + 200)} ACS</td>
+                </tr>
+            `).join('');
+
+            document.getElementById('weapon-list').innerHTML = weaponData.map(w => `
+                <div class="weapon-item">
+                    <img src="${w.img}" class="weapon-icon" alt="${w.name}">
+                    <div class="weapon-info">
+                        <div class="weapon-name">${w.name}</div>
+                        <div class="progress-bg"><div class="progress-fill" style="width: ${w.headshot}%"></div></div>
+                    </div>
+                    <div class="weapon-stats">
+                        <div class="stat-val">${w.headshot}%</div>
+                        <div class="stat-label">HS Rate</div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('map-list').innerHTML = mapData.map(m => `
+                <div class="map-card">
+                    <div class="map-bg-overlay" style="background-image: url('${m.img}')"></div>
+                    <div class="map-content">
+                        <span class="map-name">${m.name}</span>
+                        <div style="text-align:right">
+                            <div class="map-wr">${m.winRate}% WR</div>
+                            <span style="font-size:10px; opacity:0.8">${m.games} Games</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderPerformancePage();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - Valorant Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="login-view">
+        <div class="login-card">
+            <img src="img/riot.png" alt="Riot Games" class="riot-logo-img">
+
+            <div class="login-title">Sign in</div>
+
+            <div class="input-group"><input type="text" class="riot-input" id="username" placeholder="USERNAME" value="Flacko"></div>
+            <div class="input-group"><input type="password" class="riot-input" id="password" placeholder="PASSWORD" value="123456"></div>
+
+            <div class="social-row">
+                <button class="social-btn sb-fb"><i class="fab fa-facebook-f"></i></button>
+                <button class="social-btn sb-google"><img src="img/google.png" width="16" alt="G"></button>
+                <button class="social-btn sb-apple"><i class="fab fa-apple"></i></button>
+                <button class="social-btn sb-xbox"><i class="fab fa-xbox"></i></button>
+            </div>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="stay-signed" checked>
+                <label for="stay-signed">Stay signed in</label>
+            </div>
+
+            <div class="round-btn-container">
+                <button class="round-btn" onclick="performLogin()">
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="bottom-links">
+                <a href="#" class="link-text">CAN'T SIGN IN?</a>
+                <a href="#" class="link-text">CREATE ACCOUNT</a>
+                <div class="version-text">V71.0.0</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function performLogin() {
+            const username = document.getElementById('username').value;
+            const staySignedIn = document.getElementById('stay-signed').checked;
+            
+            if (staySignedIn) {
+                localStorage.setItem('username', username);
+            }
+            
+            window.location.href = 'homepage.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordInput = document.getElementById('password');
+            passwordInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performLogin();
+                }
+            });
+        });
+    </script>
+</body>
+</html>

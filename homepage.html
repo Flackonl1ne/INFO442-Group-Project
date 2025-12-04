@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valorant Analytics - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="ranks.js"></script>
+</head>
+<body>
+
+    <div id="main-app">
+        
+        <nav class="sidebar">
+            <div class="logo"><i class="fas fa-crosshairs"></i> VALORANT</div>
+            
+            <button class="nav-btn active">
+                <i class="fas fa-chart-pie"></i> Analytics
+            </button>
+            
+            <button class="nav-btn" onclick="window.location.href='team-finder.html'"><i class="fas fa-users"></i> Team Finder</button>
+            <button class="nav-btn" onclick="window.location.href='pro-play.html'"><i class="fas fa-star"></i> Pro Play</button>
+            <button class="nav-btn" onclick="window.location.href='coaching.html'"><i class="fas fa-graduation-cap"></i> Coaching</button>
+        </nav>
+
+        <div class="dashboard-content">
+            
+            <div class="profile-header">
+                <div class="avatar-circle"></div>
+                <div class="user-info">
+                    <h1>Flacko Zhang #NA1</h1>
+                    <p>North America | Level 124</p>
+                </div>
+                <div class="rank-info">
+                    <div class="rank-blocks-container">
+                        <div class="rank-block">
+                            <h3>Current Rank</h3>
+                            <div class="rank-val" id="current-rank-display">Diamond 2</div>
+                        </div>
+                        <div class="rank-block">
+                            <h3>Peak Rank</h3>
+                            <div class="rank-val" style="color:#6b7280" id="peak-rank-display">Ascendant 1</div>
+                        </div>
+                    </div>
+                    <div class="rank-history-link">
+                        <a href="rank-history.html" class="rank-history-btn">
+                            <i class="fas fa-history"></i> Rank History
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-section">
+                <div class="quick-stats-grid">
+                    <div class="quick-stat-card">
+                        <div class="quick-stat-icon" style="background-color: rgba(16, 185, 129, 0.1); color: var(--success);">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="quick-stat-content">
+                            <div class="quick-stat-value">78</div>
+                            <div class="quick-stat-label">Total Wins</div>
+                        </div>
+                    </div>
+                    <div class="quick-stat-card">
+                        <div class="quick-stat-icon" style="background-color: rgba(251, 191, 36, 0.1); color: var(--accent);">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="quick-stat-content">
+                            <div class="quick-stat-value">234</div>
+                            <div class="quick-stat-label">Average ACS</div>
+                        </div>
+                    </div>
+                    <div class="quick-stat-card">
+                        <div class="quick-stat-icon" style="background-color: rgba(139, 92, 246, 0.1); color: var(--rank-color);">
+                            <i class="fas fa-crosshairs"></i>
+                        </div>
+                        <div class="quick-stat-content">
+                            <div class="quick-stat-value">1.52</div>
+                            <div class="quick-stat-label">KDA Ratio</div>
+                        </div>
+                    </div>
+                    <div class="quick-stat-card">
+                        <div class="quick-stat-icon" style="background-color: rgba(239, 68, 68, 0.1); color: var(--danger);">
+                            <i class="fas fa-skull"></i>
+                        </div>
+                        <div class="quick-stat-content">
+                            <div class="quick-stat-value">2,845</div>
+                            <div class="quick-stat-label">Total Kills</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="section-card">
+                        <div class="section-title" style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>Performance</span>
+                            <a href="performance.html" class="arrow-link" title="View Performance Details">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div id="performance-overview">
+                        </div>
+                    </div>
+
+                    <div class="section-card">
+                        <div class="section-title" style="display: flex; justify-content: space-between; align-items: center;">
+                            <span>Recent Matches</span>
+                            <a href="recent-matches.html" class="arrow-link" title="View All Matches">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div id="match-list">
+                            </div>
+                    </div>
+                </div>
+
+                <div class="content-grid" style="margin-top: 20px;">
+                    <div class="section-card">
+                        <div class="section-title">This Week Highlights</div>
+                        <div id="week-highlights">
+                        </div>
+                    </div>
+                    <div class="section-card">
+                        <div class="section-title">Favorite Maps</div>
+                        <div id="favorite-maps">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const recentMatches = [
+            { result: "Victory", score: "13 : 11", kda: "14 / 7 / 1", map: "Ascent", agent: "Reyna" },
+            { result: "Victory", score: "13 : 5", kda: "21 / 10 / 4", map: "Bind", agent: "Jett" },
+            { result: "Defeat", score: "10 : 13", kda: "18 / 15 / 6", map: "Haven", agent: "Sova" },
+            { result: "Victory", score: "13 : 9", kda: "12 / 8 / 10", map: "Lotus", agent: "Clove" },
+            { result: "Defeat", score: "11 : 13", kda: "9 / 14 / 5", map: "Sunset", agent: "Cypher" }
+        ];
+
+        function renderDashboardData() {
+            const matchesPlayed = 142;
+            const wins = 78;
+            const losses = 64;
+            const winRate = ((wins / matchesPlayed) * 100).toFixed(1);
+            const avgACS = 234;
+            const totalKills = 2845;
+            const totalDeaths = 2156;
+            const totalAssists = 892;
+            const avgKDA = ((totalKills + totalAssists * 0.5) / totalDeaths).toFixed(2);
+            
+            const performanceHTML = `
+                <div class="performance-stats-list">
+                    <div class="performance-stat-row">
+                        <span class="performance-stat-label">Matches Played</span>
+                        <span class="performance-stat-value">${matchesPlayed}</span>
+                    </div>
+                    <div class="performance-stat-row">
+                        <span class="performance-stat-label">Win Rate</span>
+                        <span class="performance-stat-value" style="color: var(--success);">${winRate}%</span>
+                    </div>
+                    <div class="performance-stat-row">
+                        <span class="performance-stat-label">Average ACS</span>
+                        <span class="performance-stat-value">${avgACS}</span>
+                    </div>
+                    <div class="performance-stat-row">
+                        <span class="performance-stat-label">KDA Ratio</span>
+                        <span class="performance-stat-value">${avgKDA}</span>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('performance-overview').innerHTML = performanceHTML;
+
+            document.getElementById('match-list').innerHTML = recentMatches.map(m => `
+                <div class="match-card ${m.result === 'Victory' ? 'win' : 'loss'}">
+                    <div class="match-info"><span class="match-result">${m.result}</span><span class="match-meta">${m.map} • ${m.score}</span></div>
+                    <div style="text-align:right"><div class="match-kda">${m.kda}</div><span class="match-meta" style="font-size:10px">${m.agent}</span></div>
+                </div>
+            `).join('');
+
+            const highlightsHTML = `
+                <div class="highlights-list">
+                    <div class="highlight-item">
+                        <div class="highlight-icon" style="background-color: rgba(16, 185, 129, 0.1); color: var(--success);">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="highlight-content">
+                            <div class="highlight-title">Rank Up!</div>
+                            <div class="highlight-desc">Reached Diamond 2 this week</div>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon" style="background-color: rgba(251, 191, 36, 0.1); color: var(--accent);">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="highlight-content">
+                            <div class="highlight-title">Best Performance</div>
+                            <div class="highlight-desc">312 ACS on Bind</div>
+                        </div>
+                    </div>
+                    <div class="highlight-item">
+                        <div class="highlight-icon" style="background-color: rgba(139, 92, 246, 0.1); color: var(--rank-color);">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="highlight-content">
+                            <div class="highlight-title">Win Streak</div>
+                            <div class="highlight-desc">3 wins in a row</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('week-highlights').innerHTML = highlightsHTML;
+
+            const mapStats = [
+                { name: "Ascent", winRate: 65, games: 42, img: "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png" },
+                { name: "Bind", winRate: 48, games: 30, img: "https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/splash.png" },
+                { name: "Haven", winRate: 55, games: 28, img: "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/splash.png" }
+            ];
+            
+            const mapsHTML = `
+                <div class="maps-list">
+                    ${mapStats.map(m => `
+                        <div class="map-stat-item">
+                            <div class="map-stat-thumbnail" style="background-image: url('${m.img}')"></div>
+                            <div class="map-stat-info">
+                                <div class="map-stat-name">${m.name}</div>
+                                <div class="map-stat-details">
+                                    <span style="color: ${m.winRate > 50 ? 'var(--success)' : 'var(--danger)'}">${m.winRate}% WR</span>
+                                    <span>•</span>
+                                    <span>${m.games} games</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            document.getElementById('favorite-maps').innerHTML = mapsHTML;
+        }
+
+        function addRankIcons() {
+            const currentRankEl = document.getElementById('current-rank-display');
+            if (currentRankEl && typeof getRankIconHTML !== 'undefined') {
+                const currentRank = 'Diamond 2';
+                currentRankEl.innerHTML = getRankIconHTML(currentRank, 28) + currentRank;
+            }
+            
+            const peakRankEl = document.getElementById('peak-rank-display');
+            if (peakRankEl && typeof getRankIconHTML !== 'undefined') {
+                const peakRank = 'Ascendant 1';
+                peakRankEl.innerHTML = getRankIconHTML(peakRank, 28) + peakRank;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderDashboardData();
+            addRankIcons();
+        });
+    </script>
+</body>
+</html>

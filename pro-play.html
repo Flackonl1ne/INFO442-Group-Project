@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Play - Valorant Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="ranks.js"></script>
+</head>
+<body>
+
+    <div id="main-app">
+        
+        <nav class="sidebar">
+            <div class="logo"><i class="fas fa-crosshairs"></i> VALORANT</div>
+            
+            <button class="nav-btn" onclick="window.location.href='homepage.html'">
+                <i class="fas fa-chart-pie"></i> Analytics
+            </button>
+            
+            <button class="nav-btn" onclick="window.location.href='team-finder.html'"><i class="fas fa-users"></i> Team Finder</button>
+            <button class="nav-btn active"><i class="fas fa-star"></i> Pro Play</button>
+            <button class="nav-btn" onclick="window.location.href='coaching.html'"><i class="fas fa-graduation-cap"></i> Coaching</button>
+        </nav>
+
+        <div class="dashboard-content">
+            
+            <div class="profile-header">
+                <div class="avatar-circle"></div>
+                <div class="user-info">
+                    <h1>Flacko Zhang #NA1</h1>
+                    <p>North America | Level 124</p>
+                </div>
+            </div>
+
+            <div class="view-section">
+                <div class="section-card full-width">
+                    <div class="section-title">Find Professional Players</div>
+                    <p style="color: var(--text-sub); margin-bottom: 20px;">Hire skilled players to play with you and help improve your gameplay</p>
+                    
+                    <div class="pro-filter-bar">
+                        <div class="filter-group">
+                            <label>Rank:</label>
+                            <select id="rank-filter" class="filter-select">
+                                <option value="all">All Ranks</option>
+                                <option value="immortal">Immortal+</option>
+                                <option value="radiant">Radiant</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Price Range:</label>
+                            <select id="price-filter" class="filter-select">
+                                <option value="all">All Prices</option>
+                                <option value="low">$10-30/hr</option>
+                                <option value="mid">$30-50/hr</option>
+                                <option value="high">$50+/hr</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Service:</label>
+                            <select id="service-filter" class="filter-select">
+                                <option value="all">All Services</option>
+                                <option value="duo">Duo Queue</option>
+                                <option value="coach">Coaching</option>
+                                <option value="boost">Rank Boost</option>
+                            </select>
+                        </div>
+                        <button class="filter-btn">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                </div>
+
+                <div class="content-grid" style="margin-top: 20px;">
+                    <div class="pro-player-card">
+                        <div class="pro-card-header">
+                            <div class="pro-avatar" style="background-image: url('https://ui-avatars.com/api/?name=Pro+Player&background=ef4444&color=fff')"></div>
+                            <div class="pro-info">
+                                <h3>ValorantPro#NA1</h3>
+                                <div class="pro-rank" data-rank="Radiant">
+                                    <span>Radiant</span>
+                                </div>
+                            </div>
+                            <div class="pro-price">$45/hr</div>
+                        </div>
+                        <div class="pro-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Win Rate</span>
+                                <span class="stat-value">78%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Avg ACS</span>
+                                <span class="stat-value">285</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Rating</span>
+                                <span class="stat-value">4.9 <i class="fas fa-star" style="color: #fbbf24;"></i></span>
+                            </div>
+                        </div>
+                        <div class="pro-services">
+                            <span class="service-tag">Duo Queue</span>
+                            <span class="service-tag">Coaching</span>
+                        </div>
+                        <div class="pro-actions">
+                            <button class="btn-primary">
+                                <i class="fas fa-comments"></i> Contact
+                            </button>
+                            <button class="btn-secondary">
+                                <i class="fas fa-heart"></i> Favorite
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pro-player-card">
+                        <div class="pro-card-header">
+                            <div class="pro-avatar" style="background-image: url('https://ui-avatars.com/api/?name=Aim+King&background=8b5cf6&color=fff')"></div>
+                            <div class="pro-info">
+                                <h3>AimKing#NA1</h3>
+                                <div class="pro-rank" data-rank="Immortal 3">
+                                    <span>Immortal 3</span>
+                                </div>
+                            </div>
+                            <div class="pro-price">$35/hr</div>
+                        </div>
+                        <div class="pro-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Win Rate</span>
+                                <span class="stat-value">75%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Avg ACS</span>
+                                <span class="stat-value">272</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Rating</span>
+                                <span class="stat-value">4.8 <i class="fas fa-star" style="color: #fbbf24;"></i></span>
+                            </div>
+                        </div>
+                        <div class="pro-services">
+                            <span class="service-tag">Duo Queue</span>
+                            <span class="service-tag">Rank Boost</span>
+                        </div>
+                        <div class="pro-actions">
+                            <button class="btn-primary">
+                                <i class="fas fa-comments"></i> Contact
+                            </button>
+                            <button class="btn-secondary">
+                                <i class="fas fa-heart"></i> Favorite
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pro-player-card">
+                        <div class="pro-card-header">
+                            <div class="pro-avatar" style="background-image: url('https://ui-avatars.com/api/?name=Clutch+Master&background=10b981&color=fff')"></div>
+                            <div class="pro-info">
+                                <h3>ClutchMaster#NA1</h3>
+                                <div class="pro-rank" data-rank="Radiant">
+                                    <span>Radiant</span>
+                                </div>
+                            </div>
+                            <div class="pro-price">$60/hr</div>
+                        </div>
+                        <div class="pro-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Win Rate</span>
+                                <span class="stat-value">82%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Avg ACS</span>
+                                <span class="stat-value">298</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Rating</span>
+                                <span class="stat-value">5.0 <i class="fas fa-star" style="color: #fbbf24;"></i></span>
+                            </div>
+                        </div>
+                        <div class="pro-services">
+                            <span class="service-tag">Duo Queue</span>
+                            <span class="service-tag">Coaching</span>
+                            <span class="service-tag">Rank Boost</span>
+                        </div>
+                        <div class="pro-actions">
+                            <button class="btn-primary">
+                                <i class="fas fa-comments"></i> Contact
+                            </button>
+                            <button class="btn-secondary">
+                                <i class="fas fa-heart"></i> Favorite
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function addRankIcons() {
+            document.querySelectorAll('.pro-rank[data-rank]').forEach(el => {
+                const rankName = el.getAttribute('data-rank');
+                if (typeof getRankIconHTML !== 'undefined') {
+                    const rankText = el.querySelector('span').textContent;
+                    el.innerHTML = getRankIconHTML(rankName, 24) + '<span>' + rankText + '</span>';
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            addRankIcons();
+        });
+    </script>
+</body>
+</html>

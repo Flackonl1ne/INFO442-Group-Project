@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rank History - Valorant Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="ranks.js"></script>
+</head>
+<body>
+
+    <div id="main-app">
+        
+        <nav class="sidebar">
+            <div class="logo"><i class="fas fa-crosshairs"></i> VALORANT</div>
+            
+            <button class="nav-btn" onclick="window.location.href='homepage.html'">
+                <i class="fas fa-chart-pie"></i> Analytics
+            </button>
+            
+            <button class="nav-btn" onclick="window.location.href='team-finder.html'"><i class="fas fa-users"></i> Team Finder</button>
+            <button class="nav-btn" onclick="window.location.href='pro-play.html'"><i class="fas fa-star"></i> Pro Play</button>
+            <button class="nav-btn" onclick="window.location.href='coaching.html'"><i class="fas fa-graduation-cap"></i> Coaching</button>
+        </nav>
+
+        <div class="dashboard-content">
+            
+            <div class="profile-header">
+                <div class="avatar-circle"></div>
+                <div class="user-info">
+                    <h1>Flacko Zhang #NA1</h1>
+                    <p>North America | Level 124</p>
+                </div>
+            </div>
+
+            <div class="view-section">
+                
+                <div class="section-card full-width">
+                    <div class="section-title">Rank History</div>
+                    <div style="position: relative; height: 400px; padding: 20px;">
+                        <canvas id="rankLineChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="section-card full-width" style="margin-top: 20px;">
+                    <div class="section-title">Rank Changes</div>
+                    <div id="rank-changes-list">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const rankOrder = {
+            "Iron 1": 1, "Iron 2": 2, "Iron 3": 3,
+            "Bronze 1": 4, "Bronze 2": 5, "Bronze 3": 6,
+            "Silver 1": 7, "Silver 2": 8, "Silver 3": 9,
+            "Gold 1": 10, "Gold 2": 11, "Gold 3": 12,
+            "Platinum 1": 13, "Platinum 2": 14, "Platinum 3": 15,
+            "Diamond 1": 16, "Diamond 2": 17, "Diamond 3": 18,
+            "Ascendant 1": 19, "Ascendant 2": 20, "Ascendant 3": 21,
+            "Immortal 1": 22, "Immortal 2": 23, "Immortal 3": 24,
+            "Radiant": 25
+        };
+
+        const rankHistory = [
+            { rank: "Platinum 2", date: "3 months ago", change: "up", rr: 45 },
+            { rank: "Platinum 3", date: "2.5 months ago", change: "up", rr: 52 },
+            { rank: "Diamond 1", date: "2 months ago", change: "up", rr: 38 },
+            { rank: "Diamond 2", date: "1.5 months ago", change: "up", rr: 42 },
+            { rank: "Ascendant 1", date: "1 month ago", change: "up", rr: 15 },
+            { rank: "Diamond 3", date: "3 weeks ago", change: "down", rr: 75 },
+            { rank: "Diamond 2", date: "2 weeks ago", change: "down", rr: 65 },
+            { rank: "Diamond 2", date: "1 week ago", change: "same", rr: 72 },
+            { rank: "Diamond 2", date: "Current", change: "same", rr: 68 }
+        ];
+
+        function getRankValue(rankName, rr) {
+            const baseValue = rankOrder[rankName] || 1;
+            const rrDecimal = (rr || 0) / 100;
+            return baseValue + rrDecimal;
+        }
+
+        const rankLabels = {};
+        Object.keys(rankOrder).forEach(key => {
+            rankLabels[rankOrder[key]] = key;
+        });
+
+        function renderRankLineChart() {
+            const ctx = document.getElementById('rankLineChart').getContext('2d');
+            
+            const labels = rankHistory.map(entry => entry.date);
+            const rankValues = rankHistory.map(entry => getRankValue(entry.rank, entry.rr));
+            const rankNames = rankHistory.map(entry => entry.rank);
+            
+            const baseRanks = rankValues.map(v => Math.floor(v));
+            const minRank = Math.floor(Math.min(...rankValues));
+            const maxRank = Math.ceil(Math.max(...rankValues));
+            
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(251, 191, 36, 0.3)');
+            gradient.addColorStop(0.5, 'rgba(139, 92, 246, 0.2)');
+            gradient.addColorStop(1, 'rgba(251, 191, 36, 0.0)');
+
+            const pointColors = rankValues.map((_, index) => 
+                index === rankHistory.length - 1 ? '#8b5cf6' : '#fff'
+            );
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Rank Progress',
+                        data: rankValues,
+                        borderColor: '#fbbf24',
+                        backgroundColor: gradient,
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: rankValues.map((_, index) => 
+                            index === rankHistory.length - 1 ? 8 : 6
+                        ),
+                        pointHoverRadius: 10,
+                        pointBackgroundColor: pointColors,
+                        pointBorderColor: '#fbbf24',
+                        pointBorderWidth: 2,
+                        pointHoverBackgroundColor: '#8b5cf6',
+                        pointHoverBorderColor: '#fff',
+                        pointHoverBorderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.85)',
+                            padding: 14,
+                            titleFont: {
+                                size: 14,
+                                weight: 'bold'
+                            },
+                            bodyFont: {
+                                size: 13
+                            },
+                            borderColor: '#fbbf24',
+                            borderWidth: 1,
+                            cornerRadius: 8,
+                            displayColors: false,
+                            callbacks: {
+                                title: function(context) {
+                                    return context[0].label;
+                                },
+                                label: function(context) {
+                                    const index = context.dataIndex;
+                                    const rank = rankNames[index];
+                                    const rr = rankHistory[index].rr;
+                                    const change = rankHistory[index].change;
+                                    const changeText = change === 'up' ? '↑' : change === 'down' ? '↓' : '→';
+                                    return [
+                                        `${changeText} ${rank}`,
+                                        rr !== undefined ? `${rr} RR` : ''
+                                    ].filter(Boolean);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            reverse: false,
+                            min: minRank - 0.5,
+                            max: maxRank + 0.5,
+                            ticks: {
+                                stepSize: 1,
+                                callback: function(value) {
+                                    if (Number.isInteger(value)) {
+                                        return rankLabels[value] || '';
+                                    }
+                                    return '';
+                                },
+                                font: {
+                                    size: 12,
+                                    weight: 'bold'
+                                },
+                                color: '#6b7280',
+                                padding: 8
+                            },
+                            grid: {
+                                color: 'rgba(229, 231, 235, 0.5)',
+                                drawBorder: false,
+                                lineWidth: 1
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                font: {
+                                    size: 11
+                                },
+                                color: '#6b7280',
+                                maxRotation: 45,
+                                minRotation: 45,
+                                padding: 10
+                            },
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
+                    animation: {
+                        duration: 1500,
+                        easing: 'easeInOutQuart'
+                    }
+                }
+            });
+        }
+
+        function renderRankChanges() {
+            const changesList = document.getElementById('rank-changes-list');
+            
+            changesList.innerHTML = rankHistory.slice().reverse().map(entry => {
+                const changeIcon = entry.change === 'up' ? 'fa-arrow-up' : 
+                                  entry.change === 'down' ? 'fa-arrow-down' : 'fa-minus';
+                const changeColor = entry.change === 'up' ? 'var(--success)' : 
+                                   entry.change === 'down' ? 'var(--danger)' : 'var(--text-sub)';
+                
+                const rankIconHtml = typeof getRankIconHTML !== 'undefined' ? getRankIconHTML(entry.rank, 24) : '';
+                return `
+                    <div class="rank-change-item">
+                        <div class="rank-change-rank">
+                            ${rankIconHtml}
+                            <span class="rank-badge">${entry.rank}</span>
+                            ${entry.rr !== undefined ? `<span class="rank-rr-badge">${entry.rr} RR</span>` : ''}
+                        </div>
+                        <div class="rank-change-icon" style="color: ${changeColor}">
+                            <i class="fas ${changeIcon}"></i>
+                        </div>
+                        <div class="rank-change-date">${entry.date}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderRankLineChart();
+            renderRankChanges();
+        });
+    </script>
+</body>
+</html>

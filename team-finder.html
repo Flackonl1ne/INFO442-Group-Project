@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Finder - Valorant Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="ranks.js"></script>
+</head>
+<body>
+
+    <div id="main-app">
+        
+        <nav class="sidebar">
+            <div class="logo"><i class="fas fa-crosshairs"></i> VALORANT</div>
+            
+            <button class="nav-btn" onclick="window.location.href='homepage.html'">
+                <i class="fas fa-chart-pie"></i> Analytics
+            </button>
+            
+            <button class="nav-btn active"><i class="fas fa-users"></i> Team Finder</button>
+            <button class="nav-btn" onclick="window.location.href='pro-play.html'"><i class="fas fa-star"></i> Pro Play</button>
+            <button class="nav-btn" onclick="window.location.href='coaching.html'"><i class="fas fa-graduation-cap"></i> Coaching</button>
+        </nav>
+
+        <div class="companion-layout">
+            <div class="channel-sidebar">
+                <div class="channel-category">
+                    <div class="channel-header">
+                        <i class="fas fa-hashtag"></i>
+                        <span>VALORANT</span>
+                    </div>
+                </div>
+                
+                <div class="channel-list">
+                    <div class="channel-item active" onclick="switchChannel('teaming-up', this)">
+                        <i class="fas fa-users channel-icon" style="color: #ef4444;"></i>
+                        <span>Team Up</span>
+                    </div>
+                    <div class="channel-item" onclick="switchChannel('help', this)">
+                        <i class="fas fa-heart channel-icon" style="color: #ef4444;"></i>
+                        <span>Player Help</span>
+                        <span class="channel-badge">99+</span>
+                    </div>
+                    <div class="channel-item" onclick="switchChannel('strategy', this)">
+                        <i class="fas fa-book channel-icon" style="color: #3b82f6;"></i>
+                        <span>Strategy</span>
+                        <span class="channel-badge">12</span>
+                    </div>
+                    <div class="channel-item" onclick="switchChannel('general', this)">
+                        <i class="fas fa-comments channel-icon" style="color: #3b82f6;"></i>
+                        <span>General Chat</span>
+                        <span class="channel-badge">5</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-area">
+                <div class="chat-header">
+                    <div class="chat-header-left">
+                        <i class="fas fa-hashtag"></i>
+                        <span id="current-channel-name">Team Up</span>
+                    </div>
+                    <div class="chat-header-right">
+                        <button class="header-btn" title="Unread Messages">
+                            <i class="fas fa-chevron-up"></i>
+                            <span class="unread-badge">99+ Unread</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-banner">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Welcome to Team Finder! If you encounter any issues during gameplay, events, or chat, please join our official community group: 275543509 for feedback and consultation, or visit the "Strategy" channel for questions. Our dedicated staff will assist you...</span>
+                </div>
+
+                <div class="messages-container" id="messages-container">
+                </div>
+
+                <div class="chat-input-container">
+                    <div class="chat-input-box">
+                        <input type="text" id="chat-input" placeholder="Message #team-up" />
+                        <button class="send-btn"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const channelMessages = {
+            "teaming-up": [
+                { user: "System", avatar: "", message: "Looking for Silver IV teammates! Join code: GJQ805", source: "" },
+                { user: "CatPlayer", avatar: "https://ui-avatars.com/api/?name=Cat&background=fbbf24&color=000", message: "Casual match, need 4 more players. Code: AFC373", source: "" },
+                { user: "AzAz", avatar: "https://ui-avatars.com/api/?name=AzAz&background=8b5cf6&color=fff", message: "Looking for teammate for matchmaking. Code: KZB184", source: "" },
+                { user: "ValorantPro", avatar: "https://ui-avatars.com/api/?name=VP&background=ef4444&color=fff", message: "Looking for Diamond+ players for ranked. Add me: ValorantPro#NA1", source: "" },
+                { user: "AimKing", avatar: "https://ui-avatars.com/api/?name=AK&background=10b981&color=fff", message: "Anyone want to play unrated? Just for fun!", source: "" }
+            ],
+            "help": [
+                { user: "Helper123", avatar: "https://ui-avatars.com/api/?name=H&background=3b82f6&color=fff", message: "Need help with Sage wall placements on Bind. Any tips?", source: "" },
+                { user: "CoachMike", avatar: "https://ui-avatars.com/api/?name=CM&background=fbbf24&color=000", message: "I can help! Check out the strategy channel for detailed guides.", source: "" }
+            ],
+            "strategy": [
+                { user: "Strategist", avatar: "https://ui-avatars.com/api/?name=S&background=6366f1&color=fff", message: "New meta update discussion - what do you think about the recent changes?", source: "" },
+                { user: "ProPlayer", avatar: "https://ui-avatars.com/api/?name=PP&background=ef4444&color=fff", message: "Best agents for each map in current patch?", source: "" }
+            ],
+            "general": [
+                { user: "Chatter", avatar: "https://ui-avatars.com/api/?name=C&background=8b5cf6&color=fff", message: "General discussion about Valorant. Share your thoughts!", source: "" }
+            ]
+        };
+
+        let currentChannel = "teaming-up";
+
+        function switchChannel(channelId, element) {
+            currentChannel = channelId;
+            document.querySelectorAll('.channel-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            
+            const channelNames = {
+                "teaming-up": "Team Up",
+                "help": "Player Help",
+                "strategy": "Strategy",
+                "general": "General Chat"
+            };
+            
+            document.getElementById('current-channel-name').textContent = channelNames[channelId];
+            document.getElementById('chat-input').placeholder = `Message #${channelNames[channelId].toLowerCase().replace(/\s+/g, '-')}`;
+            
+            renderMessages(channelId);
+        }
+
+        function renderMessages(channelId) {
+            const messages = channelMessages[channelId] || [];
+            const container = document.getElementById('messages-container');
+            
+            container.innerHTML = messages.map(msg => {
+                if (msg.user === "System") {
+                    return `
+                        <div class="message-system">
+                            <div class="message-content-system">${msg.message}</div>
+                        </div>
+                    `;
+                }
+                
+                const avatarHtml = msg.avatar ? 
+                    `<img src="${msg.avatar}" alt="${msg.user}" class="message-avatar">` :
+                    `<div class="message-avatar-placeholder">${msg.user.substring(0,2).toUpperCase()}</div>`;
+                
+                return `
+                    <div class="message">
+                        ${avatarHtml}
+                        <div class="message-body">
+                            <div class="message-header">
+                                <span class="message-author">${msg.user}</span>
+                                <span class="message-time">${new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })}</span>
+                            </div>
+                            <div class="message-content">${msg.message}</div>
+                            ${msg.source ? `<div class="message-source"><i class="fas fa-mobile-alt"></i> ${msg.source}</div>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        document.getElementById('chat-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && this.value.trim()) {
+                console.log('Sending message:', this.value);
+                this.value = '';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMessages('teaming-up');
+        });
+    </script>
+</body>
+</html>

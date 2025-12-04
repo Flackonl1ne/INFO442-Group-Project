@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recent Matches - Valorant Analytics</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="ranks.js"></script>
+</head>
+<body>
+
+    <div id="main-app">
+        
+        <nav class="sidebar">
+            <div class="logo"><i class="fas fa-crosshairs"></i> VALORANT</div>
+            
+            <button class="nav-btn" onclick="window.location.href='homepage.html'">
+                <i class="fas fa-chart-pie"></i> Analytics
+            </button>
+            
+            <button class="nav-btn" onclick="window.location.href='team-finder.html'"><i class="fas fa-users"></i> Team Finder</button>
+            <button class="nav-btn" onclick="window.location.href='pro-play.html'"><i class="fas fa-star"></i> Pro Play</button>
+            <button class="nav-btn" onclick="window.location.href='coaching.html'"><i class="fas fa-graduation-cap"></i> Coaching</button>
+        </nav>
+
+        <div class="dashboard-content">
+            
+            <div class="profile-header">
+                <div class="avatar-circle"></div>
+                <div class="user-info">
+                    <h1>Flacko Zhang #NA1</h1>
+                    <p>North America | Level 124</p>
+                </div>
+            </div>
+
+            <div class="view-section">
+                
+                <div class="section-card full-width">
+                    <div class="section-title">Recent Matches</div>
+                    <div id="matches-list">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const agentImages = {
+            "Reyna": "https://tse3.mm.bing.net/th/id/OIP.wYnfTL13OkG1WD_CGHSXvAAAAA?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+            "Jett": "https://static.wikia.nocookie.net/valorant/images/3/35/Jett_icon.png/revision/latest/smart/width/250/height/250?cb=20230909031447",
+            "Sova": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/displayicon.png",
+            "Clove": "https://tse3.mm.bing.net/th/id/OIP.Yq44YFo3OVG7QSOvRJ8WuQHaHa?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3",
+            "Cypher": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/displayicon.png"
+        };
+
+        const mapImages = {
+            "Ascent": "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/splash.png",
+            "Bind": "https://media.valorant-api.com/maps/2c9d57ec-4431-9c5e-2939-8f9ef6dd5cba/splash.png",
+            "Haven": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/splash.png",
+            "Lotus": "https://static.wikia.nocookie.net/valorant/images/d/d0/Loading_Screen_Lotus.png/revision/latest?cb=20230106163526",
+            "Sunset": "https://static.wikia.nocookie.net/valorant/images/5/5c/Loading_Screen_Sunset.png/revision/latest?cb=20230829125442"
+        };
+
+        const recentMatches = [
+            { result: "Victory", score: "13 : 11", kda: "14 / 7 / 1", map: "Ascent", agent: "Reyna", acs: 234, date: "2 hours ago" },
+            { result: "Victory", score: "13 : 5", kda: "21 / 10 / 4", map: "Bind", agent: "Jett", acs: 312, date: "5 hours ago" },
+            { result: "Defeat", score: "10 : 13", kda: "18 / 15 / 6", map: "Haven", agent: "Sova", acs: 198, date: "1 day ago" },
+            { result: "Victory", score: "13 : 9", kda: "12 / 8 / 10", map: "Lotus", agent: "Clove", acs: 245, date: "1 day ago" },
+            { result: "Defeat", score: "11 : 13", kda: "9 / 14 / 5", map: "Sunset", agent: "Cypher", acs: 167, date: "2 days ago" },
+            { result: "Victory", score: "13 : 7", kda: "16 / 9 / 3", map: "Ascent", agent: "Reyna", acs: 278, date: "2 days ago" },
+            { result: "Victory", score: "13 : 10", kda: "19 / 11 / 5", map: "Bind", agent: "Jett", acs: 289, date: "3 days ago" },
+            { result: "Defeat", score: "8 : 13", kda: "11 / 16 / 4", map: "Haven", agent: "Sova", acs: 156, date: "3 days ago" }
+        ];
+
+        function renderMatches() {
+            const matchesList = document.getElementById('matches-list');
+            matchesList.innerHTML = recentMatches.map(m => {
+                const isWin = m.result === "Victory";
+                const [kills, deaths, assists] = m.kda.split(" / ");
+                const kdRatio = (parseInt(kills) / parseInt(deaths)).toFixed(2);
+                
+                return `
+                    <div class="match-card-detailed ${isWin ? 'win' : 'loss'}">
+                        <div class="match-result-badge ${isWin ? 'win' : 'loss'}">
+                            <i class="fas ${isWin ? 'fa-check-circle' : 'fa-times-circle'}"></i>
+                            ${m.result}
+                        </div>
+                        <div class="match-map-info">
+                            <div class="map-thumbnail" style="background-image: url('${mapImages[m.map]}')"></div>
+                            <div class="map-details">
+                                <div class="map-name-large">${m.map}</div>
+                                <div class="match-date">${m.date}</div>
+                            </div>
+                        </div>
+                        <div class="match-score">${m.score}</div>
+                        <div class="match-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">KDA</span>
+                                <span class="stat-value">${m.kda}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">KD Ratio</span>
+                                <span class="stat-value">${kdRatio}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">ACS</span>
+                                <span class="stat-value">${m.acs}</span>
+                            </div>
+                        </div>
+                        <div class="match-agent">
+                            <img src="${agentImages[m.agent]}" alt="${m.agent}" class="agent-icon-large">
+                            <span class="agent-name">${m.agent}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMatches();
+        });
+    </script>
+</body>
+</html>
